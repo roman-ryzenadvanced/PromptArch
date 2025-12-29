@@ -56,10 +56,10 @@
   "license": "ISC",
   "repository": {
     "type": "git",
-    "url": "https://github.com/roman-ryzenadvanced/PromptArch-the-prompt-enhancer.git"
+    "url": "https://github.rommark.dev/admin/PromptArch.git"
   },
   "bugs": {
-    "url": "https://github.com/roman-ryzenadvanced/PromptArch-the-prompt-enhancer/issues"
+    "url": "https://github.rommark.dev/admin/PromptArch/issues"
   },
-  "homepage": "https://github.com/roman-ryzenadvanced/PromptArch-the-prompt-enhancer#readme"
+  "homepage": "https://github.rommark.dev/admin/PromptArch"
 }
