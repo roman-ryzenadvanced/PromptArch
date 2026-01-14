@@ -35,7 +35,7 @@ Transform vague ideas into production-ready prompts and PRDs. PromptArch is an e
 
 1. **Clone & Install**:
    ```bash
-   git clone https://github.com/roman-ryzenadvanced/PromptArch-the-prompt-enhancer.git
+   git clone https://github.rommark.dev/admin/PromptArch.git
    cd PromptArch
    npm install
    ```
