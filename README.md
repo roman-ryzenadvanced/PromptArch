@@ -9,9 +9,9 @@
 
 Transform vague ideas into production-ready prompts and PRDs. PromptArch is an elite AI orchestration platform designed for software architects and Vibe Coders.
 
-**Developed by [Roman | RyzenAdvanced](https://github.com/roman-ryzenadvanced)**
+**Developed by Roman | RyzenAdvanced**
 
-- 📦 **GitHub Repository**: [roman-ryzenadvanced/PromptArch-the-prompt-enhancer](https://github.com/roman-ryzenadvanced/PromptArch-the-prompt-enhancer)
+- 📦 **Gitea Repository**: [admin/PromptArch](https://github.rommark.dev/admin/PromptArch)
 - 📮 **Telegram**: [@VibeCodePrompterSystem](https://t.me/VibeCodePrompterSystem)
 
 ## 🌟 Visual Overview
@@ -63,8 +63,8 @@ Transform vague ideas into production-ready prompts and PRDs. PromptArch is an e
 
 ## 🤝 Attribution & Credits
 
-**Author**: [Roman | RyzenAdvanced](https://github.com/roman-ryzenadvanced)
-- 📦 **GitHub**: [roman-ryzenadvanced/PromptArch-the-prompt-enhancer](https://github.com/roman-ryzenadvanced/PromptArch-the-prompt-enhancer)
+**Author**: Roman | RyzenAdvanced
+- 📦 **Gitea**: [admin/PromptArch](https://github.rommark.dev/admin/PromptArch)
 - 📮 **Telegram**: [@VibeCodePrompterSystem](https://t.me/VibeCodePrompterSystem)
 
 **Forked from**: [ClavixDev/Clavix](https://github.com/ClavixDev/Clavix)
