@@ -74,6 +74,14 @@ export class ModelAdapter {
     return this.qwenService.hasOAuthToken();
   }
 
+  async validateConnection(provider: ModelProvider): Promise<APIResponse<{ valid: boolean; models?: string[] }>> {
+    const service = this.getService(provider);
+    if (!service || !service.validateConnection) {
+      return { success: false, error: `Provider ${provider} does not support connection validation` };
+    }
+    return await service.validateConnection();
+  }
+
   private isProviderAuthenticated(provider: ModelProvider): boolean {
     switch (provider) {
       case "qwen":

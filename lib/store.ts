@@ -10,6 +10,13 @@ interface AIAssistTab {
   showCanvas?: boolean;
 }
 
+interface ApiValidationStatus {
+  valid: boolean;
+  error?: string;
+  lastValidated?: number;
+  models?: string[];
+}
+
 interface AppState {
   currentPrompt: string;
   enhancedPrompt: string | null;
@@ -29,6 +36,7 @@ interface AppState {
   selectedModels: Record<ModelProvider, string>;
   availableModels: Record<ModelProvider, string[]>;
   apiKeys: Record<ModelProvider, string>;
+  apiValidationStatus: Record<ModelProvider, ApiValidationStatus>;
   qwenTokens?: {
     accessToken: string;
     refreshToken?: string;
@@ -65,6 +73,7 @@ interface AppState {
   setSelectedModel: (provider: ModelProvider, model: string) => void;
   setAvailableModels: (provider: ModelProvider, models: string[]) => void;
   setApiKey: (provider: ModelProvider, key: string) => void;
+  setApiValidationStatus: (provider: ModelProvider, status: ApiValidationStatus) => void;
   setQwenTokens: (tokens?: { accessToken: string; refreshToken?: string; expiresAt?: number } | null) => void;
   setGithubToken: (token: string | null) => void;
   setProcessing: (processing: boolean) => void;
@@ -110,6 +119,11 @@ const useStore = create<AppState>((set) => ({
     zai: "",
   },
   githubToken: null,
+  apiValidationStatus: {
+    qwen: { valid: false },
+    ollama: { valid: false },
+    zai: { valid: false },
+  },
   isProcessing: false,
   error: null,
   history: [],
@@ -175,6 +189,13 @@ const useStore = create<AppState>((set) => ({
   setApiKey: (provider, key) =>
     set((state) => ({
       apiKeys: { ...state.apiKeys, [provider]: key },
+    })),
+  setApiValidationStatus: (provider, status) =>
+    set((state) => ({
+      apiValidationStatus: {
+        ...state.apiValidationStatus,
+        [provider]: status,
+      },
     })),
   setQwenTokens: (tokens) => set({ qwenTokens: tokens }),
   setGithubToken: (token) => set({ githubToken: token }),

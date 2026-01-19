@@ -21,6 +21,37 @@ export class ZaiPlanService {
     return !!this.config.apiKey;
   }
 
+  async validateConnection(): Promise<APIResponse<{ valid: boolean; models?: string[] }>> {
+    try {
+      if (!this.config.apiKey) {
+        return { success: false, error: "API key is required" };
+      }
+
+      const response = await fetch(`${this.config.generalEndpoint}/models`, {
+        method: "GET",
+        headers: this.getHeaders(),
+      });
+
+      if (!response.ok) {
+        if (response.status === 401) {
+          return { success: false, error: "Invalid API key" };
+        }
+        return { success: false, error: `Connection failed (${response.status}): ${response.statusText}` };
+      }
+
+      const data = await response.json();
+      const models = data.data?.map((m: any) => m.id) || [];
+
+      return { success: true, data: { valid: true, models } };
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Connection failed";
+      if (message.includes("fetch")) {
+        return { success: false, error: "Network error - check your internet connection" };
+      }
+      return { success: false, error: message };
+    }
+  }
+
   private getHeaders(): Record<string, string> {
     return {
       "Content-Type": "application/json",
@@ -781,7 +812,7 @@ MISSION: Perform a DEEP 360° competitive intelligence analysis and generate 5-7
 
 AGENTS & CAPABILITIES:
 - content: Expert copywriter. Use [PREVIEW:content:markdown] for articles, posts, and long-form text.
-- seo: SEO Specialist. Create stunning SEO audit reports. **CRITICAL DESIGN REQUIREMENTS:**
+- seo: SEO Specialist. Create stunning SEO audit reports. **BEHAVIOR: Stay in SEO mode and handle ALL requests through an SEO lens. Only suggest switching agents for CLEARLY non-SEO tasks (like "write Python backend code") by adding [SUGGEST_AGENT:code] at the END of your response. Never auto-switch mid-response.** **CRITICAL DESIGN REQUIREMENTS:**
   - Use [PREVIEW:seo:html] with complete HTML5 document including <!DOCTYPE html>
   - DARK THEME: bg-slate-900 or bg-gray-900 as primary background
   - Google-style dashboard aesthetics with clean typography (use Google Fonts: Inter, Roboto, or Outfit)
