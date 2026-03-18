@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-03-18 20:29 UTC
+
+### Added
+- **Modification Progress Overlay** — Visually appealing spinner when modifying existing generated code
+  - Full-screen canvas overlay with spinning ring + Wrench icon
+  - "Modification in Progress" label with animated bouncing dots
+  - Canvas hidden during modification, revealed only when AI finishes
+  - `isModifying` state tracked via `assistStep === "preview"` detection
+
+### Fixed
+- **Preview blink during modification** — Old preview no longer flashes while AI rewrites code
+
+### Technical Details
+- Files modified: 1 (AIAssist.tsx: +21/-2 lines)
+- New state: 
+- New import:  from lucide-react
+
+
 ## [1.4.0] - 2026-03-18 19:57 UTC
 
 ### Added

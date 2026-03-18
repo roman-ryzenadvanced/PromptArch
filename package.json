@@ -1,6 +1,6 @@
 {
   "name": "promptarch",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Transform vague ideas into production-ready prompts and PRDs",
   "scripts": {
     "dev": "next dev",
