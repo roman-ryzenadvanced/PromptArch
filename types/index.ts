@@ -1,4 +1,4 @@
-export type ModelProvider = "qwen" | "ollama" | "zai";
+export type ModelProvider = "qwen" | "ollama" | "zai" | "openrouter";
 
 export interface ModelConfig {
   provider: ModelProvider;
