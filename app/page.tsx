@@ -20,7 +20,7 @@ const HistoryPanel = dynamic(() => import("@/components/HistoryPanel"), { ssr: f
 const SettingsPanel = dynamic(() => import("@/components/SettingsPanel"), { ssr: false });
 
 export default function Home() {
-  const [currentView, setCurrentView] = useState<View>("enhance");
+  const [currentView, setCurrentView] = useState<View>("ai-assist");
 
   useEffect(() => {
     console.log("[Home] Initializing Qwen OAuth service on client...");
