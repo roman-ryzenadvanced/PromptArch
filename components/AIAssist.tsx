@@ -1189,9 +1189,9 @@ export default function AIAssist({ vibeMode = false }: { vibeMode?: boolean } = 
                                     <Ghost className="h-20 w-20 text-blue-400/40 animate-bounce duration-[3s]" />
                                     <div className="absolute inset-0 bg-blue-500/10 blur-3xl rounded-full" />
                                 </div>
-                                <h3 className="text-3xl font-black text-slate-900 dark:text-blue-50 mb-3 tracking-tighter">{(_vibe as any).studioTitle || t.studioTitle}</h3>
+                                <h3 className="text-3xl font-black text-slate-900 dark:text-blue-50 mb-3 tracking-tighter">{t.studioTitle}</h3>
                                 <p className="max-w-xs text-sm font-medium text-slate-600 dark:text-blue-100/70 leading-relaxed">
-                                    {(_vibe as any).studioDesc || t.studioDesc}
+                                    {t.studioDesc}
                                 </p>
                                 <div className="mt-10 flex flex-wrap justify-center gap-3">
                                     {t.suggestions.map((chip: any) => (
