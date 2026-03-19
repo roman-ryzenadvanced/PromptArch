@@ -780,7 +780,7 @@ export default function AIAssist({ vibeMode = false }: { vibeMode?: boolean } = 
                 }
 
                 // If no URL found and web search not enabled, auto-enable web search for SEO
-                if ((currentAgent === "seo" || currentAgent === "leads") && uniqueUrls.length === 0 && !webSearchEnabled) {
+                if (uniqueUrls.length === 0 && !webSearchEnabled) {
                     try {
                         setStatus("Searching for SEO context...");
                         const searchRes = await fetch("/api/search?q=" + encodeURIComponent(finalInput.split("\n")[0].substring(0, 200)));
@@ -796,6 +796,24 @@ export default function AIAssist({ vibeMode = false }: { vibeMode?: boolean } = 
                     } catch (e) { console.warn("SEO web search failed:", e); }
                     setStatus(null);
                 }
+            }
+
+            // Leads mode: auto-search for leads
+            if (currentAgent === "leads" && !webSearchEnabled) {
+                try {
+                    setStatus("Finding leads...");
+                    const searchRes = await fetch("/api/search?q=" + encodeURIComponent(finalInput.split("\n")[0].substring(0, 200)));
+                    if (searchRes.ok) {
+                        const searchData = await searchRes.json();
+                        if (searchData.results && searchData.results.length > 0) {
+                            const searchContext = searchData.results.slice(0, 5).map((r: { title: string; url: string; snippet: string }, i: number) =>
+                                (i + 1) + ". **" + r.title + "** (" + r.url + ") - " + r.snippet
+                            ).join("\n");
+                            enrichedInput = "[WEB SEARCH CONTEXT - Use these results to find leads]\n" + searchContext + "\n\n---\nExtract leads/prospects from the above results. Search for more leads using [WEB_SEARCH:query] with different angles. Then output results as a [PREVIEW:leads:html] table.\n\nUser request: " + finalInput;
+                        }
+                    }
+                } catch (e) { console.warn("Leads web search failed:", e); }
+                setStatus(null);
             }
 
                         const response = await modelAdapter.generateAIAssistStream(
