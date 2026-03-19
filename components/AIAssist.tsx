@@ -1216,7 +1216,7 @@ export default function AIAssist({ vibeMode = false }: { vibeMode?: boolean } = 
                                         <Badge
                                             key={label}
                                             variant="secondary"
-                                            className="px-3 py-1.5 rounded-full cursor-pointer hover:bg-emerald-600 hover:text-white transition-all text-[10px] font-bold border border-emerald-500/20 text-emerald-300 shadow-sm"
+                                            className="px-3 py-1.5 rounded-full cursor-pointer hover:bg-emerald-600 hover:text-white transition-all text-[10px] font-bold border border-slate-600/30 text-slate-900 dark:text-white shadow-sm"
                                             onClick={() => setInput(label)}
                                         >
                                             {label}
